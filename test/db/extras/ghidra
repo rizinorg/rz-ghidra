@@ -3525,3 +3525,43 @@ EXPECT=<<EOF
 EOF
 RUN
 
+NAME=Overlapping unlocked stack locals do not poison varRanges or hang
+FILE=bins/dectest64
+CMDS=<<EOF
+s sym.main
+af
+afv- *
+afvs -0x26 var_26h int8_t
+afvs -0x28 var_28h int64_t
+afvs -0x27 var_27h int8_t
+pdg ~Detected overlap,var_28h,var_27h,var_26h
+EOF
+EXPECT=<<EOF
+// WARNING: [rz-ghidra] Detected overlap for variable var_28h
+    undefined var_28h;
+    int8_t var_27h;
+    int8_t var_26h;
+    sym.Aeropause(&var_28h, param_1, param_2);
+EOF
+RUN
+
+NAME=Multiple overlapping unlocked stack locals stay disjoint
+FILE=bins/dectest64
+CMDS=<<EOF
+s sym.main
+af
+afv- *
+afvs -0x26 var_26h int8_t
+afvs -0x28 var_28h int64_t
+afvs -0x27 var_27h int16_t
+pdg ~Detected overlap,var_28h,var_27h,var_26h
+EOF
+EXPECT=<<EOF
+// WARNING: [rz-ghidra] Detected overlap for variable var_28h
+// WARNING: [rz-ghidra] Detected overlap for variable var_27h
+    undefined var_28h [2];
+    int8_t var_26h;
+    sym.Aeropause(var_28h, param_1, param_2);
+EOF
+RUN
+
