@@ -519,13 +519,13 @@ FunctionSymbol *RizinScope::registerFunction(RzAnalysisFunction *fcn) const
 	};
 
 	std::vector<Element *> argsByIndex;
+	std::vector<std::pair<RzAnalysisVar *, Address>> deferredUnlockedVars;
 
 	rz_pvector_foreach_cpp<RzAnalysisVar>(&fcn->vars, [&](RzAnalysisVar *var) {
 		auto type_it = var_types.find(var);
 		if(type_it == var_types.end())
 			return true;
 		Datatype *type = type_it->second;
-		bool typelock = true;
 
 		const bool isArg = isEffectiveArg(var);
 		auto addr = addrForVar(var, isArg /* Already emitted this warning before */);
@@ -562,7 +562,12 @@ FunctionSymbol *RizinScope::registerFunction(RzAnalysisFunction *fcn) const
 				return true;
 			}
 
-			typelock = false;
+			// Do not insert overlapping unlocked locals into varRanges or emit
+			// overlapping <mapsym> entries; defer them as 1-byte name
+			// recommendations at uncovered start addresses so ScopeLocal's
+			// rangemap stays disjoint during collectNameRecs().
+			deferredUnlockedVars.emplace_back(var, addr);
+			return true;
 		}
 
 		int4 paramIndex = -1;
@@ -596,7 +601,7 @@ FunctionSymbol *RizinScope::registerFunction(RzAnalysisFunction *fcn) const
 		auto mapsymElement = child(symbollistElement, "mapsym");
 		auto symbolElement = child(mapsymElement, "symbol", {
 				{ "name", var->name },
-				{ "typelock", typelock ? "true" : "false" },
+				{ "typelock", "true" },
 				{ "namelock", "true" },
 				{ "readonly", "false" },
 				{ "cat", isArg ? "0" : "-1" }
@@ -643,12 +648,43 @@ FunctionSymbol *RizinScope::registerFunction(RzAnalysisFunction *fcn) const
 				{ "index", to_string(i) }
 		});
 
-		childAddr(mapsymElement, "addr", trial.getAddress());
+		const Address &trialAddr = trial.getAddress();
+		if(!trialAddr.isInvalid() && trial.getSize() > 0 && trialAddr.getOffset() + trial.getSize() - 1 >= trialAddr.getOffset())
+			varRanges.insertRange(trialAddr.getSpace(), trialAddr.getOffset(), trialAddr.getOffset() + trial.getSize() - 1);
+
+		childAddr(mapsymElement, "addr", trialAddr);
 		childType(symbolElement, type);
 
 		auto rangelist = child(mapsymElement, "rangelist");
-		if(trial.getAddress().getSpace() != arch->translate->getStackSpace())
+		if(trialAddr.getSpace() != arch->translate->getStackSpace())
 			childRegRange(rangelist);
+	}
+
+	if(!deferredUnlockedVars.empty())
+	{
+		Datatype *byteType = arch->types->getBase(1, TYPE_UNKNOWN);
+		if(byteType)
+		{
+			for(const auto &entry : deferredUnlockedVars)
+			{
+				const Address &addr = entry.second;
+				if(varRanges.inRange(addr, 1))
+					continue;
+				varRanges.insertRange(addr.getSpace(), addr.getOffset(), addr.getOffset());
+
+				auto mapsymElement = child(symbollistElement, "mapsym");
+				auto symbolElement = child(mapsymElement, "symbol", {
+						{ "name", entry.first->name },
+						{ "typelock", "false" },
+						{ "namelock", "true" },
+						{ "readonly", "false" },
+						{ "cat", "-1" }
+				});
+				childType(symbolElement, byteType);
+				childAddr(mapsymElement, "addr", addr);
+				child(mapsymElement, "rangelist");
+			}
+		}
 	}
 
 	int4 extraPop = proto ? proto->getExtraPop() : arch->translate->getDefaultSize();
