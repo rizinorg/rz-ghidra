@@ -329,7 +329,7 @@ NAME=function variable annotations
 FILE=bins/dectest64
 EXPECT=<<EOF
 {
-  "code": "\nundefined8 main(int argc, char **argv)\n{\n    undefined8 uVar1;\n    int64_t in_FS_OFFSET;\n    int64_t var_38h;\n    int32_t var_2ch;\n    int64_t var_28h;\n    int64_t var_10h;\n    \n    var_10h = *(int64_t *)(in_FS_OFFSET + 0x28);\n    sym.Aeropause(&var_28h, argc, argv);\n    uVar1 = 0;\n    if (var_10h != *(int64_t *)(in_FS_OFFSET + 0x28)) {\n        uVar1 = sym.imp.__stack_chk_fail();\n    }\n    return uVar1;\n}\n",
+  "code": "\nundefined8 main(int argc, char **argv)\n{\n    int64_t in_FS_OFFSET;\n    int64_t var_38h;\n    int32_t var_2ch;\n    int64_t var_28h;\n    int64_t var_10h;\n    \n    var_10h = *(int64_t *)(in_FS_OFFSET + 0x28);\n    sym.Aeropause(&var_28h, argc, argv);\n    if (var_10h != *(int64_t *)(in_FS_OFFSET + 0x28)) {\n    // WARNING: Subroutine does not return\n        sym.imp.__stack_chk_fail();\n    }\n    return 0;\n}\n",
   "annotations": [
     {
       "start": 1,
@@ -394,399 +394,399 @@ EXPECT=<<EOF
     },
     {
       "start": 46,
-      "end": 56,
+      "end": 53,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 57,
-      "end": 62,
-      "type": "local_variable",
-      "name": "uVar1"
-    },
-    {
-      "start": 57,
-      "end": 62,
-      "type": "syntax_highlight",
-      "syntax_highlight": "local_variable"
-    },
-    {
-      "start": 68,
-      "end": 75,
-      "type": "syntax_highlight",
-      "syntax_highlight": "datatype"
-    },
-    {
-      "start": 76,
-      "end": 88,
+      "start": 54,
+      "end": 66,
       "type": "local_variable",
       "name": "in_FS_OFFSET"
     },
     {
-      "start": 76,
-      "end": 88,
+      "start": 54,
+      "end": 66,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 94,
-      "end": 101,
+      "start": 72,
+      "end": 79,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 102,
-      "end": 109,
+      "start": 80,
+      "end": 87,
       "type": "local_variable",
       "name": "var_38h"
     },
     {
-      "start": 102,
-      "end": 109,
+      "start": 80,
+      "end": 87,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 115,
-      "end": 122,
+      "start": 93,
+      "end": 100,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 123,
-      "end": 130,
+      "start": 101,
+      "end": 108,
       "type": "local_variable",
       "name": "var_2ch"
     },
     {
-      "start": 123,
-      "end": 130,
+      "start": 101,
+      "end": 108,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 136,
-      "end": 143,
+      "start": 114,
+      "end": 121,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 144,
-      "end": 151,
+      "start": 122,
+      "end": 129,
       "type": "local_variable",
       "name": "var_28h"
     },
     {
-      "start": 144,
-      "end": 151,
+      "start": 122,
+      "end": 129,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 157,
-      "end": 164,
+      "start": 135,
+      "end": 142,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 165,
-      "end": 172,
+      "start": 143,
+      "end": 150,
       "type": "local_variable",
       "name": "var_10h"
     },
     {
-      "start": 165,
-      "end": 172,
+      "start": 143,
+      "end": 150,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 183,
-      "end": 190,
+      "start": 161,
+      "end": 168,
       "type": "local_variable",
       "name": "var_10h"
     },
     {
-      "start": 183,
-      "end": 190,
+      "start": 161,
+      "end": 168,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 191,
-      "end": 192,
+      "start": 169,
+      "end": 170,
       "type": "offset",
       "offset": 4198797
     },
     {
-      "start": 193,
-      "end": 194,
+      "start": 171,
+      "end": 172,
       "type": "offset",
       "offset": 4198797
     },
     {
-      "start": 195,
-      "end": 202,
+      "start": 173,
+      "end": 180,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 206,
-      "end": 218,
+      "start": 184,
+      "end": 196,
       "type": "local_variable",
       "name": "in_FS_OFFSET"
     },
     {
-      "start": 206,
-      "end": 218,
+      "start": 184,
+      "end": 196,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 219,
-      "end": 220,
+      "start": 197,
+      "end": 198,
       "type": "offset",
       "offset": 4198797
     },
     {
-      "start": 221,
-      "end": 225,
+      "start": 199,
+      "end": 203,
       "type": "syntax_highlight",
       "syntax_highlight": "constant_variable"
     },
     {
-      "start": 183,
-      "end": 226,
+      "start": 161,
+      "end": 204,
       "type": "offset",
       "offset": 4198797
     },
     {
-      "start": 232,
-      "end": 245,
+      "start": 210,
+      "end": 223,
       "type": "function_name",
       "name": "sym.Aeropause",
       "offset": 4199038
     },
     {
-      "start": 232,
-      "end": 245,
+      "start": 210,
+      "end": 223,
       "type": "syntax_highlight",
       "syntax_highlight": "function_name"
     },
     {
-      "start": 246,
-      "end": 247,
+      "start": 224,
+      "end": 225,
       "type": "offset",
       "offset": 4198819
     },
     {
-      "start": 247,
-      "end": 254,
+      "start": 225,
+      "end": 232,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 254,
-      "end": 256,
+      "start": 232,
+      "end": 234,
       "type": "offset",
       "offset": 4198828
     },
     {
-      "start": 256,
-      "end": 260,
+      "start": 234,
+      "end": 238,
       "type": "function_parameter",
       "name": "argc"
     },
     {
-      "start": 256,
-      "end": 260,
+      "start": 234,
+      "end": 238,
       "type": "syntax_highlight",
       "syntax_highlight": "function_parameter"
     },
     {
-      "start": 260,
-      "end": 262,
+      "start": 238,
+      "end": 240,
       "type": "offset",
       "offset": 4198828
     },
     {
-      "start": 262,
-      "end": 266,
+      "start": 240,
+      "end": 244,
       "type": "function_parameter",
       "name": "argv"
     },
     {
-      "start": 262,
-      "end": 266,
+      "start": 240,
+      "end": 244,
       "type": "syntax_highlight",
       "syntax_highlight": "function_parameter"
     },
     {
-      "start": 232,
-      "end": 267,
+      "start": 210,
+      "end": 245,
       "type": "offset",
       "offset": 4198828
     },
     {
-      "start": 273,
-      "end": 278,
-      "type": "local_variable",
-      "name": "uVar1"
-    },
-    {
-      "start": 273,
-      "end": 278,
-      "type": "syntax_highlight",
-      "syntax_highlight": "local_variable"
-    },
-    {
-      "start": 279,
-      "end": 280,
-      "type": "offset",
-      "offset": 4198833
-    },
-    {
-      "start": 281,
-      "end": 282,
-      "type": "syntax_highlight",
-      "syntax_highlight": "constant_variable"
-    },
-    {
-      "start": 273,
-      "end": 282,
-      "type": "offset",
-      "offset": 4198833
-    },
-    {
-      "start": 288,
-      "end": 290,
+      "start": 251,
+      "end": 253,
       "type": "offset",
       "offset": 4198851
     },
     {
-      "start": 288,
-      "end": 290,
+      "start": 251,
+      "end": 253,
       "type": "syntax_highlight",
       "syntax_highlight": "keyword"
     },
     {
-      "start": 292,
-      "end": 299,
+      "start": 255,
+      "end": 262,
       "type": "local_variable",
       "name": "var_10h"
     },
     {
-      "start": 292,
-      "end": 299,
+      "start": 255,
+      "end": 262,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 300,
-      "end": 302,
+      "start": 263,
+      "end": 265,
       "type": "offset",
       "offset": 4198842
     },
     {
-      "start": 303,
-      "end": 304,
+      "start": 266,
+      "end": 267,
       "type": "offset",
       "offset": 4198842
     },
     {
-      "start": 305,
-      "end": 312,
+      "start": 268,
+      "end": 275,
       "type": "syntax_highlight",
       "syntax_highlight": "datatype"
     },
     {
-      "start": 316,
-      "end": 328,
+      "start": 279,
+      "end": 291,
       "type": "local_variable",
       "name": "in_FS_OFFSET"
     },
     {
-      "start": 316,
-      "end": 328,
+      "start": 279,
+      "end": 291,
       "type": "syntax_highlight",
       "syntax_highlight": "local_variable"
     },
     {
-      "start": 329,
-      "end": 330,
+      "start": 292,
+      "end": 293,
       "type": "offset",
       "offset": 4198842
     },
     {
-      "start": 331,
-      "end": 335,
+      "start": 294,
+      "end": 298,
       "type": "syntax_highlight",
       "syntax_highlight": "constant_variable"
     },
     {
-      "start": 348,
-      "end": 353,
-      "type": "local_variable",
-      "name": "uVar1"
-    },
-    {
-      "start": 348,
-      "end": 353,
-      "type": "syntax_highlight",
-      "syntax_highlight": "local_variable"
-    },
-    {
-      "start": 354,
-      "end": 355,
+      "start": 307,
+      "end": 310,
       "type": "offset",
       "offset": 4198853
     },
     {
-      "start": 356,
-      "end": 380,
+      "start": 307,
+      "end": 310,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 310,
+      "end": 318,
+      "type": "offset",
+      "offset": 4198853
+    },
+    {
+      "start": 310,
+      "end": 318,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 319,
+      "end": 329,
+      "type": "offset",
+      "offset": 4198853
+    },
+    {
+      "start": 319,
+      "end": 329,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 330,
+      "end": 334,
+      "type": "offset",
+      "offset": 4198853
+    },
+    {
+      "start": 330,
+      "end": 334,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 335,
+      "end": 338,
+      "type": "offset",
+      "offset": 4198853
+    },
+    {
+      "start": 335,
+      "end": 338,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 339,
+      "end": 345,
+      "type": "offset",
+      "offset": 4198853
+    },
+    {
+      "start": 339,
+      "end": 345,
+      "type": "syntax_highlight",
+      "syntax_highlight": "comment"
+    },
+    {
+      "start": 354,
+      "end": 378,
       "type": "function_name",
       "name": "sym.imp.__stack_chk_fail",
       "offset": 4198464
     },
     {
-      "start": 356,
-      "end": 380,
+      "start": 354,
+      "end": 378,
       "type": "syntax_highlight",
       "syntax_highlight": "function_name"
     },
     {
-      "start": 348,
-      "end": 382,
+      "start": 354,
+      "end": 380,
       "type": "offset",
       "offset": 4198853
     },
     {
-      "start": 394,
-      "end": 400,
+      "start": 392,
+      "end": 398,
       "type": "offset",
       "offset": 4198859
     },
     {
-      "start": 394,
-      "end": 400,
+      "start": 392,
+      "end": 398,
       "type": "syntax_highlight",
       "syntax_highlight": "keyword"
     },
     {
-      "start": 401,
-      "end": 406,
-      "type": "local_variable",
-      "name": "uVar1"
-    },
-    {
-      "start": 401,
-      "end": 406,
+      "start": 399,
+      "end": 400,
       "type": "syntax_highlight",
-      "syntax_highlight": "local_variable"
+      "syntax_highlight": "constant_variable"
     },
     {
-      "start": 394,
-      "end": 406,
+      "start": 392,
+      "end": 400,
       "type": "offset",
       "offset": 4198859
     }
@@ -3100,24 +3100,24 @@ int64_t dbg.main(void)
     int64_t var_50h;
     int64_t var_48h;
     int64_t var_40h;
-    int64_t var_38h;
+    void *instance;
     int64_t var_28h;
     int64_t var_20h;
     int64_t var_10h;
     int64_t var_8h;
     
-    arg1 = fcn.100003d9c();
+    arg1 = sym.imp.objc_autoreleasePoolPush();
     iVar2 = arg1;
     arg1._0_4_ = (*fcns[1])(&a);
     uVar1 = (undefined4)arg1;
-    section.1.__TEXT.__stubs("");
-    arg1 = fcn.100003d84(sym.class_Test);
-    fcn.100003da8(arg1, "methodWithoutArgs");
-    fcn.100003da8(arg1, "methodWithOneArg:", 0x7b);
-    fcn.100003da8(arg1, "methodWithTwoArgs:secondArg:", 0x539, uVar1);
-    fcn.100003da8(arg1, "methodWithReturn");
-    section.1.__TEXT.__stubs("");
-    fcn.100003d90(iVar2);
+    sym.imp.NSLog("");
+    arg1 = sym.imp.objc_alloc_init(sym.class_Test);
+    sym.imp.objc_msgSend(arg1, "methodWithoutArgs");
+    sym.imp.objc_msgSend(arg1, "methodWithOneArg:", 0x7b);
+    sym.imp.objc_msgSend(arg1, "methodWithTwoArgs:secondArg:", 0x539, uVar1);
+    sym.imp.objc_msgSend(arg1, "methodWithReturn");
+    sym.imp.NSLog("");
+    sym.imp.objc_autoreleasePoolPop(iVar2);
     arg1 = 0;
     return arg1;
 }
@@ -3139,24 +3139,24 @@ int64_t dbg.main(void)
     int64_t var_50h;
     int64_t var_48h;
     int64_t var_40h;
-    int64_t var_38h;
+    void *instance;
     int64_t var_28h;
     int64_t var_20h;
     int64_t var_10h;
     int64_t var_8h;
     
-    arg1 = fcn.100003d9c();
+    arg1 = sym.imp.objc_autoreleasePoolPush();
     iVar2 = arg1;
     arg1._0_4_ = (*fcns[1])(&a);
     uVar1 = (undefined4)arg1;
-    section.1.__TEXT.__stubs("");
-    arg1 = fcn.100003d84(*(undefined8 *)0x100008110);
-    fcn.100003da8(arg1, *(undefined8 *)0x1000080f0);
-    fcn.100003da8(arg1, *(undefined8 *)0x1000080f8, 0x7b);
-    fcn.100003da8(arg1, *(undefined8 *)0x100008100, 0x539, uVar1);
-    fcn.100003da8(arg1, *(undefined8 *)0x100008108);
-    section.1.__TEXT.__stubs("");
-    fcn.100003d90(iVar2);
+    sym.imp.NSLog("");
+    arg1 = sym.imp.objc_alloc_init(*(undefined8 *)0x100008110);
+    sym.imp.objc_msgSend(arg1, *(undefined8 *)0x1000080f0);
+    sym.imp.objc_msgSend(arg1, *(undefined8 *)0x1000080f8, 0x7b);
+    sym.imp.objc_msgSend(arg1, *(undefined8 *)0x100008100, 0x539, uVar1);
+    sym.imp.objc_msgSend(arg1, *(undefined8 *)0x100008108);
+    sym.imp.NSLog("");
+    sym.imp.objc_autoreleasePoolPop(iVar2);
     arg1 = 0;
     return arg1;
 }
@@ -3412,7 +3412,7 @@ EOF
 EXPECT=<<EOF
 void sym.main.main(void)
     if (_sym.runtime.writeBarrier != 0) {
-    puVar4 = (uint8_t *)sym.flag.__FlagSet_.Bool(puVar2, 0x4a2f0e, 6, 0, 0x4a2f0e, 6);
+    puVar4 = (uint8_t *)sym.flag.__FlagSet_.Bool(puVar2, str.enable, 6, 0, str.enable, 6);
     if (_sym.runtime.writeBarrier != 0) {
     // WARNING: Subroutine does not return
         sym.os.Exit(1);
@@ -3522,6 +3522,46 @@ EXPECT=<<EOF
     // WARNING: Subroutine does not return
     // WARNING: Subroutine does not return
         os.Exit(1);
+EOF
+RUN
+
+NAME=Overlapping unlocked stack locals do not poison varRanges or hang
+FILE=bins/dectest64
+CMDS=<<EOF
+s sym.main
+af
+afv- *
+afvs -0x26 var_26h int8_t
+afvs -0x28 var_28h int64_t
+afvs -0x27 var_27h int8_t
+pdg ~Detected overlap,var_28h,var_27h,var_26h
+EOF
+EXPECT=<<EOF
+// WARNING: [rz-ghidra] Detected overlap for variable var_28h
+    undefined var_28h;
+    int8_t var_27h;
+    int8_t var_26h;
+    sym.Aeropause(&var_28h, param_1, param_2);
+EOF
+RUN
+
+NAME=Multiple overlapping unlocked stack locals stay disjoint
+FILE=bins/dectest64
+CMDS=<<EOF
+s sym.main
+af
+afv- *
+afvs -0x26 var_26h int8_t
+afvs -0x28 var_28h int64_t
+afvs -0x27 var_27h int16_t
+pdg ~Detected overlap,var_28h,var_27h,var_26h
+EOF
+EXPECT=<<EOF
+// WARNING: [rz-ghidra] Detected overlap for variable var_28h
+// WARNING: [rz-ghidra] Detected overlap for variable var_27h
+    undefined var_28h [2];
+    int8_t var_26h;
+    sym.Aeropause(var_28h, param_1, param_2);
 EOF
 RUN
 
